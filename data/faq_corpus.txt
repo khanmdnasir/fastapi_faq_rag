@@ -1,0 +1,71 @@
+# FAQ Knowledge Base
+
+## General Questions
+
+Q: What is this service?
+A: This is a RAG-based FAQ system that uses advanced AI models to provide accurate answers to your questions by retrieving relevant information from a knowledge base.
+
+Q: How does the FAQ system work?
+A: The system uses Retrieval-Augmented Generation (RAG) technology. When you ask a question, it searches through the knowledge base to find relevant information, then uses AI to generate a comprehensive answer based on that information.
+
+Q: What technologies power this FAQ system?
+A: The system uses FastAPI for the backend, Pinecone for vector storage and similarity search, OpenRouter for generating embeddings using BAAI models, and Google's Gemini for generating natural language responses.
+
+## Technical Questions
+
+Q: What is RAG?
+A: RAG stands for Retrieval-Augmented Generation. It's a technique that combines information retrieval with language generation. The system first retrieves relevant documents or passages from a knowledge base, then uses those retrieved passages to generate more accurate and contextually relevant answers.
+
+Q: How are embeddings generated?
+A: Embeddings are generated using the BAAI (Beijing Academy of Artificial Intelligence) embedding model through OpenRouter. These embeddings convert text into high-dimensional vectors that capture semantic meaning, allowing the system to find similar content through vector similarity search.
+
+Q: What is vector similarity search?
+A: Vector similarity search is a method of finding similar content by comparing numerical representations (vectors) of text. When you query the system, your question is converted to a vector, and the system finds the most similar vectors in the knowledge base, which correspond to the most relevant passages.
+
+Q: How does Pinecone work in this system?
+A: Pinecone is a managed vector database that stores the embeddings of all FAQ content. When you ask a question, the system converts your question to an embedding, searches Pinecone for similar embeddings, and retrieves the most relevant FAQ passages to use in generating the answer.
+
+## Usage Questions
+
+Q: How do I ask a question?
+A: You can ask questions by sending a POST request to the /api/faq/query endpoint with your question in the request body. The system will return an answer along with the sources it used.
+
+Q: Can I get multiple answers?
+A: The system returns the most relevant answer based on the top-k most similar passages from the knowledge base. You can adjust the number of passages retrieved by configuring the top_k parameter.
+
+Q: How accurate are the answers?
+A: The accuracy depends on the quality of the knowledge base and the relevance of the retrieved passages. The system uses state-of-the-art embedding models and language models to ensure high-quality, contextually relevant answers.
+
+## API Questions
+
+Q: What is FastAPI?
+A: FastAPI is a modern, fast web framework for building APIs with Python. It provides automatic API documentation, type validation, and high performance, making it ideal for building production-ready applications.
+
+Q: How do I authenticate with the API?
+A: The API requires API keys for OpenRouter, Pinecone, and Google services. These should be configured in your environment variables or .env file. The API itself may require authentication depending on your deployment configuration.
+
+Q: What is the response format?
+A: The API returns a JSON response containing the generated answer, the retrieved context passages used to generate the answer, and metadata about the query processing.
+
+## Best Practices
+
+Q: How should I structure my knowledge base?
+A: Your knowledge base should contain clear, well-structured content. Use consistent formatting, include relevant keywords, and organize information logically. The better the knowledge base, the better the retrieval and generation quality.
+
+Q: What makes a good FAQ question?
+A: Good FAQ questions are specific, clear, and address common user concerns. They should be written in natural language that users would actually use when searching for information.
+
+Q: How often should I update the knowledge base?
+A: Update your knowledge base regularly to ensure it contains current and accurate information. When you update the knowledge base, you'll need to re-run the ingestion process to update the vector embeddings in Pinecone.
+
+## Troubleshooting
+
+Q: What if I get an error response?
+A: Check that all API keys are correctly configured, that the Pinecone index exists and is accessible, and that the knowledge base file is properly formatted. Review the error message for specific details about what went wrong.
+
+Q: What if the answer is not relevant?
+A: If answers are not relevant, try refining your question to be more specific, check that the knowledge base contains relevant information, or adjust the top_k parameter to retrieve more or fewer passages.
+
+Q: How do I improve answer quality?
+A: To improve answer quality, ensure your knowledge base is comprehensive and well-structured, use appropriate chunk sizes for your content, and fine-tune the retrieval parameters (top_k, chunk_size) based on your specific use case.
+
